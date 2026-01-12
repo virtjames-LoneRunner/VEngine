@@ -1,11 +1,18 @@
-#ifndef VENGINE_RENDERER
-#define VENGINE_RENDERER
+#ifndef VGRAPHICS_RENDERER
+#define VGRAPHICS_RENDERER
 
-namespace VEngine {
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <shader.h>
+#include <indexBuffer.h>
+#include <vertexArray.h>
+
+namespace VGraphics {
   class Renderer {
   public:
-    Renderer();
-    ~Renderer();
+    void SetClearColor(float red, float green, float blue, float alpha) const;
+    void Clear() const;
+    void Draw(VGraphics::VertexArray& va, VGraphics::IndexBuffer& ib, VGraphics::Shader& shader) const;
   };
 }
 

@@ -1,11 +1,11 @@
 #include <application.h>
-#include <stdio.h>
 
 int main() {
-  Application app = Application();
+  Application app = Application(800, 600, "VApplication");
 
-  while(1) {
+  bool closeApplication = false;
+  app.Run();
 
-  }
+  app.Terminate();
   return 0;
 }
