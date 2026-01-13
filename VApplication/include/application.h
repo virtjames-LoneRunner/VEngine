@@ -9,6 +9,7 @@
 #include <vertexBuffer.h>
 #include <vertexBufferLayout.h>
 #include <indexBuffer.h>
+#include <textureLoader.h>
 
 #include <memory>
 
@@ -21,6 +22,7 @@ class Application {
     std::unique_ptr<VGraphics::VertexBuffer> mVertexBufferObject;
     std::unique_ptr<VGraphics::VertexBufferLayout> mVertexBufferLayout;
     std::unique_ptr<VGraphics::IndexBuffer> mIndexBuffer;
+    std::unique_ptr<VGraphics::TextureLoader> mTexture;
 
     int mWidth;
     int mHeight;

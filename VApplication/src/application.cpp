@@ -1,5 +1,6 @@
 #include <application.h>
 #include <cmath>
+#include <memory>
 
 Application::Application(int width, int height, std::string title)
   :mWidth(width), mHeight(height), mTitle(title)
@@ -12,41 +13,49 @@ Application::Application(int width, int height, std::string title)
 }
 Application::~Application() {}
 
-void Application::Initialize() {}
+void Application::Initialize() {
+  GLfloat vertices[] = {
+    //position.xyz  ;  color.rgba             ;  texCoord.xy
+    -0.2f, 0.0f, 0.0f, 0.80f, 1.0f, 0.50f, 1.0f, 0.0f, 0.0f,
+     0.2f, 0.0f, 0.0f, 0.80f, 1.0f, 0.50f, 1.0f, 1.0f, 0.0f,
+    -0.2f, 0.2f, 0.0f, 0.80f, 1.0f, 0.50f, 1.0f, 0.0f, 1.0f,
+     0.2f, 0.2f, 0.0f, 0.80f, 1.0f, 0.50f, 1.0f, 1.0f, 1.0f,
+  };
+
+  GLuint indeces[] = {
+    0, 1, 2,
+    2, 3, 1
+  };
+
+  mVertexArrayObject = std::make_unique<VGraphics::VertexArray>();
+  mVertexBufferObject = std::make_unique<VGraphics::VertexBuffer>(vertices, sizeof(vertices));
+  mVertexBufferLayout = std::make_unique<VGraphics::VertexBufferLayout>();
+
+  // Describe the layout of vertices
+  mVertexBufferLayout->Push<float>(3); // Position.xyz
+  mVertexBufferLayout->Push<float>(4); // color.rgba
+  mVertexBufferLayout->Push<float>(2); // texCoord.xy
+
+  mVertexArrayObject->AddBuffer(*mVertexBufferObject, *mVertexBufferLayout);
+  mIndexBuffer = std::make_unique<VGraphics::IndexBuffer>(indeces, sizeof(indeces)/sizeof(unsigned int));
+
+  std::string texFilename = "VApplication/res/textures/coralStoneBlock.png";
+  mTexture = std::make_unique<VGraphics::TextureLoader>(texFilename.c_str());
+
+  // mTexture->Unbind();
+  mIndexBuffer->Unbind();
+  mVertexBufferObject->Unbind();
+  mVertexArrayObject->Unbind();
+  mShaderLoader->Unbind();
+}
+
 void Application::Tick() {}
 bool Application::Run() {
   while (!glfwWindowShouldClose(mVWindow->GetWindow())) {
     glfwPollEvents();
 
-    GLfloat vertices[] = {
-      -0.5f, 0.0f, 0.0f,
-       0.5f, 0.0f, 0.0f,
-      -0.5f, 0.5f, 0.0f,
-       0.5f, 0.5f, 0.0f
-    };
-
-    GLuint indeces[] = {
-      0, 1, 2,
-      2, 3, 1
-    };
-
     mRenderer->SetClearColor(0.07f, 0.13f, 0.17f, 1.0f);
     mRenderer->Clear();
-
-    mVertexArrayObject = std::make_unique<VGraphics::VertexArray>();
-    mVertexBufferObject = std::make_unique<VGraphics::VertexBuffer>(vertices, sizeof(vertices));
-    mVertexBufferLayout = std::make_unique<VGraphics::VertexBufferLayout>();
-     
-    // Describe the layout of vertices
-    mVertexBufferLayout->Push<float>(3); // Position.xyz
-
-    mVertexArrayObject->AddBuffer(*mVertexBufferObject, *mVertexBufferLayout);
-    mIndexBuffer = std::make_unique<VGraphics::IndexBuffer>(indeces, sizeof(indeces)/sizeof(unsigned int));
-
-    mIndexBuffer->Unbind();
-    mVertexBufferObject->Unbind();
-    mVertexArrayObject->Unbind();
-    mShaderLoader->Unbind();
 
     Render();
   }
@@ -60,6 +69,7 @@ void Application::Render() {
 }
 
 void Application::Terminate() {
+  mTexture->Delete();
   mVertexArrayObject->Delete();
   mVertexBufferObject->Delete();
   mIndexBuffer->Delete();
