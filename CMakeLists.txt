@@ -16,5 +16,5 @@ add_subdirectory(vendor/glfw)
 add_subdirectory(vendor/glad)
 
 add_subdirectory(VApplication)
-add_subdirectory(VGraphics)
+add_subdirectory(VCore)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

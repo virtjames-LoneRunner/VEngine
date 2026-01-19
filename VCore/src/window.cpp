@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <cstdio>
 
-using namespace VGraphics;
+using namespace VCore;
 Window::Window(int width, int height, std::string title) {
   if (!glfwInit()) {
     printf("Error: Failed to initializa window!\n");

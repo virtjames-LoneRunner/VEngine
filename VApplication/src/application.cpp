@@ -5,7 +5,7 @@
 Application::Application(int width, int height, std::string title)
   :mWidth(width), mHeight(height), mTitle(title)
 {
-  mVWindow = new VGraphics::Window(mWidth, mHeight, mTitle);
+  mVWindow = new VCore::Window(mWidth, mHeight, mTitle);
   mRenderer = new VGraphics::Renderer();
 
   std::string shaderpath = "VApplication/res/shaders/Basic.shader";

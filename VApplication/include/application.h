@@ -15,7 +15,7 @@
 
 class Application {
   private:
-    VGraphics::Window *mVWindow;
+    VCore::Window *mVWindow;
     VGraphics::Renderer *mRenderer;
     VGraphics::Shader *mShaderLoader;
     std::unique_ptr<VGraphics::VertexArray> mVertexArrayObject;

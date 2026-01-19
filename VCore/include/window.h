@@ -4,7 +4,7 @@
 #include <renderer.h>
 #include <string>
 
-namespace VGraphics {
+namespace VCore {
   class Window {
   private:
     GLFWwindow *mWindow;

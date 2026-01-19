@@ -10,9 +10,9 @@ set(SOURCES
 add_executable(${PROJECT_NAME} ${SOURCES})
   
 target_include_directories(${PROJECT_NAME} PUBLIC include)
-target_include_directories(${PROJECT_NAME} PRIVATE VGraphics)
+target_include_directories(${PROJECT_NAME} PRIVATE VCore)
 
-target_link_libraries(${PROJECT_NAME} PUBLIC VGraphics)
+target_link_libraries(${PROJECT_NAME} PUBLIC VCore)
 
 # Copy shaders and textures to build folder
 set(ASSET_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/res")

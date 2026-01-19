@@ -2,6 +2,7 @@
 
 using namespace VGraphics;
 TextureLoader::TextureLoader(const char *filename) {
+  stbi_set_flip_vertically_on_load(true);
   mData = stbi_load(filename, &mWidth, &mHeight, &nrChannels, 0);
   glGenTextures(1, &mRendererID);
   glBindTexture(GL_TEXTURE_2D, mRendererID);
