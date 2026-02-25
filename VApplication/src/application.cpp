@@ -2,8 +2,10 @@
 #include <cmath>
 #include <memory>
 
-Application::Application(int width, int height, std::string title)
-  :mWidth(width), mHeight(height), mTitle(title)
+Application::Application(VCore::ApplicationSpecification &appSpec)
+  :mWidth(appSpec.WindowSpec.Width), 
+   mHeight(appSpec.WindowSpec.Height), 
+   mTitle(appSpec.WindowSpec.WindowTitle)
 {
   mVWindow = new VCore::Window(mWidth, mHeight, mTitle);
   mRenderer = new VGraphics::Renderer();
@@ -11,9 +13,18 @@ Application::Application(int width, int height, std::string title)
   std::string shaderpath = "VApplication/res/shaders/Basic.shader";
   mShaderLoader = new VGraphics::Shader(shaderpath);
 }
-Application::~Application() {}
+Application::~Application() {
+  mTexture->Delete();
+  mVertexArrayObject->Delete();
+  mVertexBufferObject->Delete();
+  mIndexBuffer->Delete();
+  mShaderLoader->Delete();
 
-void Application::Initialize() {
+  mVWindow->TerminateWindow();
+  delete mVWindow;
+}
+
+void Application::OnUpdate() {
   GLfloat vertices[] = {
     //position.xyz  ;  color.rgba             ;  texCoord.xy
     -0.2f, 0.0f, 0.0f, 0.80f, 1.0f, 0.50f, 1.0f, 0.0f, 0.0f,
@@ -49,7 +60,12 @@ void Application::Initialize() {
   mShaderLoader->Unbind();
 }
 
-void Application::Tick() {}
+void Application::OnRender() {
+  mRenderer->Draw(*mVertexArrayObject, *mIndexBuffer, *mShaderLoader);
+  // glDrawArrays(GL_TRIANGLES, 0, 3);
+  glfwSwapBuffers(mVWindow->GetWindow());
+}
+
 bool Application::Run() {
   while (!glfwWindowShouldClose(mVWindow->GetWindow())) {
     glfwPollEvents();
@@ -57,24 +73,8 @@ bool Application::Run() {
     mRenderer->SetClearColor(0.07f, 0.13f, 0.17f, 1.0f);
     mRenderer->Clear();
 
-    Render();
+    OnUpdate();
+    OnRender();
   }
   return true;
-}
-
-void Application::Render() {
-  mRenderer->Draw(*mVertexArrayObject, *mIndexBuffer, *mShaderLoader);
-  // glDrawArrays(GL_TRIANGLES, 0, 3);
-  glfwSwapBuffers(mVWindow->GetWindow());
-}
-
-void Application::Terminate() {
-  mTexture->Delete();
-  mVertexArrayObject->Delete();
-  mVertexBufferObject->Delete();
-  mIndexBuffer->Delete();
-  mShaderLoader->Delete();
-
-  mVWindow->TerminateWindow();
-  delete mVWindow;
 }

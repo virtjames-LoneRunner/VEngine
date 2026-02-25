@@ -1,6 +1,7 @@
 #ifndef V_APPLICATION
 #define V_APPLICATION
 
+#include "applicationSpecification.h"
 #include <window.h>
 #include <renderer.h>
 #include <shader.h>
@@ -29,14 +30,12 @@ class Application {
     std::string mTitle;
 
   public:
-    Application(int width, int height, std::string title);
+    Application(VCore::ApplicationSpecification &appSpec);
     ~Application();
 
-    void Initialize();
-    void Tick();
-    void Render();
+    void OnUpdate();
+    void OnRender();
     bool Run();
-    void Terminate();
 };
 
 #endif
